@@ -1,0 +1,215 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Personal bodybuilding profile, targets, unit settings, and reminder preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "User display name." },
+        "age": { "type": "integer", "description": "Age in years." },
+        "heightCm": { "type": "number", "description": "Height in centimeters." },
+        "currentWeightKg": { "type": "number", "description": "Current bodyweight in kg." },
+        "targetWeightKg": { "type": "number", "description": "Target bodyweight in kg." },
+        "activityLevel": { "type": "string", "enum": ["SEDENTARY", "LIGHT", "MODERATE", "ACTIVE", "ATHLETE"] },
+        "fitnessGoal": { "type": "string", "enum": ["CUT", "MAINTAIN", "LEAN_BULK", "BULK"] },
+        "weightUnit": { "type": "string", "enum": ["KG", "LB"] },
+        "targetCalories": { "type": "integer" },
+        "targetProteinG": { "type": "integer" },
+        "targetCarbsG": { "type": "integer" },
+        "targetFatG": { "type": "integer" },
+        "targetFiberG": { "type": "integer" },
+        "targetWaterMl": { "type": "integer" },
+        "targetSteps": { "type": "integer" },
+        "activeDietRegimeId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "weightUnit", "targetCalories", "targetProteinG", "createdAt", "updatedAt"]
+    },
+    "WorkoutSession": {
+      "title": "Workout Session",
+      "description": "Date-stamped workout session snapshot preserving history independently from templates.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateIso": { "type": "string", "description": "ISO date YYYY-MM-DD." },
+        "splitDayId": { "type": "string" },
+        "splitDayName": { "type": "string" },
+        "muscleGroup": { "type": "string" },
+        "status": { "type": "string", "enum": ["PLANNED", "IN_PROGRESS", "COMPLETED", "PARTIAL", "MISSED", "REST"] },
+        "durationSec": { "type": "integer" },
+        "completedSets": { "type": "integer" },
+        "totalSets": { "type": "integer" },
+        "totalVolumeKg": { "type": "number" },
+        "activeCalories": { "type": "integer" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateIso", "splitDayName", "status", "createdAt", "updatedAt"]
+    },
+    "WorkoutSet": {
+      "title": "Workout Set",
+      "description": "Individual set record for an exercise in a workout session.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "sessionId": { "type": "string" },
+        "dateIso": { "type": "string" },
+        "exerciseName": { "type": "string" },
+        "muscleGroup": { "type": "string" },
+        "loadType": { "type": "string", "enum": ["WEIGHTED", "BODYWEIGHT", "ADDED_WEIGHT", "ASSISTED", "UNILATERAL"] },
+        "setNumber": { "type": "integer" },
+        "weightKg": { "type": "number" },
+        "reps": { "type": "integer" },
+        "completed": { "type": "boolean" },
+        "prAchieved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "sessionId", "dateIso", "exerciseName", "setNumber", "completed", "createdAt", "updatedAt"]
+    },
+    "DietLogEntry": {
+      "title": "Diet Log Entry",
+      "description": "Daily nutrition entry detached from master diet regime templates.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateIso": { "type": "string" },
+        "slotName": { "type": "string" },
+        "foodName": { "type": "string" },
+        "quantity": { "type": "number" },
+        "unitLabel": { "type": "string" },
+        "calories": { "type": "number" },
+        "proteinG": { "type": "number" },
+        "carbsG": { "type": "number" },
+        "fatG": { "type": "number" },
+        "fiberG": { "type": "number" },
+        "eaten": { "type": "boolean" },
+        "skipped": { "type": "boolean" },
+        "estimated": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateIso", "slotName", "foodName", "eaten", "createdAt", "updatedAt"]
+    },
+    "DailyWellness": {
+      "title": "Daily Wellness",
+      "description": "Daily hydration, steps, sleep, activity, and recovery record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateIso": { "type": "string" },
+        "waterMl": { "type": "integer" },
+        "steps": { "type": "integer" },
+        "activeMinutes": { "type": "integer" },
+        "activeCalories": { "type": "integer" },
+        "sleepHours": { "type": "number" },
+        "fatigueRating": { "type": "integer" },
+        "sorenessRating": { "type": "integer" },
+        "restingHr": { "type": "integer" },
+        "hrvMs": { "type": "integer" },
+        "recoveryNotes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateIso", "waterMl", "steps", "createdAt", "updatedAt"]
+    },
+    "BodyMeasurement": {
+      "title": "Body Measurement",
+      "description": "Date-stamped body composition and tape measurements.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateIso": { "type": "string" },
+        "weightKg": { "type": "number" },
+        "bodyFatPct": { "type": "number" },
+        "chestCm": { "type": "number" },
+        "waistCm": { "type": "number" },
+        "armsCm": { "type": "number" },
+        "forearmsCm": { "type": "number" },
+        "shouldersCm": { "type": "number" },
+        "thighsCm": { "type": "number" },
+        "calvesCm": { "type": "number" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateIso", "weightKg", "createdAt", "updatedAt"]
+    },
+    "CustomFood": {
+      "title": "Custom Food",
+      "description": "User-created food item with nutritional macros.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "servingSize": { "type": "number" },
+        "servingUnit": { "type": "string" },
+        "calories": { "type": "number" },
+        "proteinG": { "type": "number" },
+        "carbsG": { "type": "number" },
+        "fatG": { "type": "number" },
+        "fiberG": { "type": "number" },
+        "estimated": { "type": "boolean" },
+        "favorite": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "servingSize", "servingUnit", "calories", "createdAt", "updatedAt"]
+    },
+    "ActivityLog": {
+      "title": "Activity Log",
+      "description": "Manual or Health Connect synced cardio/activity record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateIso": { "type": "string" },
+        "activityType": { "type": "string" },
+        "title": { "type": "string" },
+        "durationMin": { "type": "integer" },
+        "caloriesBurned": { "type": "integer" },
+        "intensity": { "type": "string", "enum": ["LOW", "MODERATE", "HIGH"] },
+        "source": { "type": "string", "enum": ["MANUAL", "HEALTH_CONNECT", "WORKOUT"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateIso", "activityType", "durationMin", "caloriesBurned", "source", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Authenticated user's profile and daily targets."
+    },
+    "/users/{userId}/workouts/{sessionId}": {
+      "schema": { "$ref": "WorkoutSession" },
+      "description": "Date-stamped workout sessions owned by the user."
+    },
+    "/users/{userId}/workoutSets/{setId}": {
+      "schema": { "$ref": "WorkoutSet" },
+      "description": "Logged workout sets owned by the user."
+    },
+    "/users/{userId}/dietLogs/{logId}": {
+      "schema": { "$ref": "DietLogEntry" },
+      "description": "Logged daily meal items owned by the user."
+    },
+    "/users/{userId}/wellness/{dateIso}": {
+      "schema": { "$ref": "DailyWellness" },
+      "description": "Daily hydration, activity, sleep, and recovery records."
+    },
+    "/users/{userId}/measurements/{measurementId}": {
+      "schema": { "$ref": "BodyMeasurement" },
+      "description": "Body composition and tape measurements."
+    },
+    "/users/{userId}/customFoods/{foodId}": {
+      "schema": { "$ref": "CustomFood" },
+      "description": "User-authored custom foods."
+    },
+    "/users/{userId}/activities/{activityId}": {
+      "schema": { "$ref": "ActivityLog" },
+      "description": "Manual or Health Connect synced activity records."
+    }
+  }
+}

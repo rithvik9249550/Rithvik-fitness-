@@ -1,0 +1,6 @@
+{
+  "name": "Better Everyday",
+  "description": "Offline-first bodybuilding, workout split, customizable diet regime, body transformation, and recovery tracker with a Liquid Glass UI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
